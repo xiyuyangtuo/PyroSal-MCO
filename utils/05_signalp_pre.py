@@ -1,0 +1,1 @@
+python -m signalp.predict   --fastafile "/home/nc307/workspace/test/ESM-Ezy-main/result/pfam_scan/lac_pfam_candidates.fasta"   --output_dir /home/nc307/workspace/test/ESM-Ezy-main/result/signalp/  

@@ -1,0 +1,33 @@
+NPT equilibration — no restraint
+&cntrl
+imin=0,
+ntx=5,
+irest=1,
+
+nstlim=500000,   ! 1 ns
+dt=0.002,
+
+ntc=2,
+ntf=2,
+
+ntb=2,
+ntp=1,
+taup=2.0,
+
+cut=10.0,
+
+ntt=3,
+gamma_ln=2.0,
+temp0=300.0,
+
+ntpr=1000,
+ntwx=1000,
+ntwr=5000,
+
+iwrap=1,
+
+ntr=0,
+nmropt=1,
+/
+
+

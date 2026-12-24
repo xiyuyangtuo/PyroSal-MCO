@@ -1,0 +1,6 @@
+parm NON_HEME_TNC_solv.prmtop
+trajin prod.nc 1 last
+strip :WAT
+trajout first_frame.pdb pdb onlyframes 1
+trajout last_frame.pdb pdb onlyframes 7000
+run

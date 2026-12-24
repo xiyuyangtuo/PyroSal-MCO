@@ -1,0 +1,11 @@
+Stage 3 - full minimization
+&cntrl
+imin=1,
+maxcyc=15000,
+ncyc=8000,
+cut=10.0,
+ntb=1,
+ntpr=100,
+
+ntr=0
+/

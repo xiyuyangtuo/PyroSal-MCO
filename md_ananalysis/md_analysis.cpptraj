@@ -1,0 +1,59 @@
+# ========== 读入拓扑与轨迹 ==========
+parm ./NON_HEME_solv_1M_NaCl.prmtop
+trajin ./prod.nc
+
+# 1. 第一步：解决碎片化问题 (Unwrap)
+# 将跨越边界的分子重新“接”回来，防止原子间距离计算因边界而断裂
+unwrap :1-963
+
+# 2. 第二步：将体系置于盒子中心 (Center)
+# 以蛋白 (1-963) 为中心，将整个体系平移到原点
+center :1-963 origin
+
+# 3. 第三步：影像处理 (Image)
+# 重新将周围的水分子和离子放入盒子内
+image origin center
+
+# 4. 第四步：结构对齐 (RMS-Fit)
+# 以第一帧蛋白骨架为基准进行对齐。这是消除跳变最关键的一步
+rms first :1-963@CA,C,N
+
+# ========== RMSD 分析 (分项计算) ==========
+
+# 蛋白骨架 RMSD (Protein Backbone)
+rmsd Protein_BB :1-963@CA,C,N out all_rmsd.dat
+
+
+# 铜离子 RMSD (针对金属辅助因子)
+rmsd Copper_Ions :964-975 out all_rmsd.dat nofit
+
+# 整体复合物 RMSD
+rmsd Complex :1-963&!@H* out all_rmsd.dat
+
+# RMSF（蛋白）
+atomicfluct out rmsf.dat :1-963&@C,CA,N byres
+
+# 回转半径
+radgyr out radius_of_gyration.dat :1-963 nomax
+
+# 二级结构
+# secstruct :1-963 out secstruct.dat sumout secstruct_sum.dat
+
+# 氢键
+hbond :1-963 out hbond.dat dist 3.0 angle 135.0
+
+# SASA
+surf :1-963 out sasa.dat
+
+# 写入坐标集（用于聚类）
+createcrd mycoords
+
+# 聚类
+cluster crdset mycoords \
+        hieragglo clusters 5 epsilon 2.0 \
+        rms :1-963&@C,CA,N \
+        out clusters.dat summary clusters.summary \
+        info clusters.info repout rep.pdb repfmt pdb
+
+run
+quit

@@ -1,0 +1,16 @@
+Stage 1 - Minimize water and ions
+
+&cntrl
+  imin=1,
+  maxcyc=8000,
+  ncyc=4000,
+  cut=10.0,
+  ntb=1,
+  ntpr=100,
+
+  ntr=1,
+  restraint_wt=50.0,
+  restraintmask=':1-979',
+
+/
+

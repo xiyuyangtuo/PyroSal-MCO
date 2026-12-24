@@ -1,0 +1,15 @@
+# ========== 读入拓扑与轨迹 ==========
+parm ./NON_HEME_solv.prmtop
+# 用 onlyframes 关键字精准锁定那一帧
+trajin ./prod.nc 5176 5176 1
+
+# 处理碎片化与对齐（必须保持与你PCA前完全一致的预处理，保证结构正确）
+unwrap :1-963
+center :1-963 origin
+image origin center
+rms first :1-963@CA,C,N
+
+# 将这一帧输出为PDB（通常只保留蛋白 :1-963，若想带水可以去掉 mask）
+trajout min_energy_structure.pdb pdb :1-963
+
+run

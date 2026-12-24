@@ -1,0 +1,7 @@
+parm NON_HEME_solv_1M_NaCl.prmtop
+trajin prod.nc
+
+# 跑DSSP，输出：每个残基随时间的二级结构
+dssp out dssp.dat :1-963  # :1-963蛋白残基范围
+run
+

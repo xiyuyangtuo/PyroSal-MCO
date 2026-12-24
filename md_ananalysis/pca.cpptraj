@@ -1,0 +1,25 @@
+# ========== 读入拓扑与轨迹 ==========
+parm ./NON_HEME_solv.prmtop
+trajin ./prod.nc
+
+# 1. 第一阶段：解决碎片化、居中、影像、对齐，并收集协方差矩阵
+unwrap :1-963
+center :1-963 origin
+image origin center
+rms first :1-963@CA,C,N
+matrix covar :1-963@CA,C,N name my_covar
+
+# 强制执行第一阶段（生成 my_covar 矩阵，你之前跑的 305 秒就是在跑这里）
+run
+
+# 2. 第二阶段：对角化矩阵计算特征向量
+diagmatrix my_covar name my_evecs vecs 2
+
+# 强制执行第二阶段分析（让 cpptraj 真正去把 my_evecs 算出来，耗时极短）
+runanalysis
+
+# 3. 第三阶段：将轨迹投影到刚算好的特征向量上并输出
+projection pca_data evecs my_evecs out pca_project.dat :1-963@CA,C,N beg 1 end 2
+
+# 强制执行第三阶段（完成投影并输出文件）
+run
